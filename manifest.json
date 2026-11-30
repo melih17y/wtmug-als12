@@ -1,0 +1,16 @@
+{
+  "name": "NFC Yoklama Sistemi",
+  "short_name": "NFC Yoklama",
+  "description": "NFC kartları ile hızlı ve güvenli ders yoklaması",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a73e8",
+  "orientation": "portrait",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

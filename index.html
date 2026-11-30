@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a73e8" />
+  <title>NFC Yoklama Sistemi</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NFC Yoklama" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>NFC Yoklama</h1>
+    <div id="nfcStatus" class="nfc-status">NFC: Hazır</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="yoklama">Yoklama</button>
+    <button class="tab-btn" data-tab="rapor">Rapor</button>
+    <button class="tab-btn" data-tab="ayarlar">Ayarlar</button>
+  </nav>
+
+  <main>
+    <!-- YOKLAMA -->
+    <section id="panel-yoklama" class="tab-panel active">
+      <div class="form-row">
+        <label for="yoklamaDersSelect">Ders:</label>
+        <select id="yoklamaDersSelect"></select>
+        <label for="yoklamaHaftaSelect">Hafta:</label>
+        <select id="yoklamaHaftaSelect"></select>
+        <button id="yoklamaBtn" class="btn-primary">Yoklama Al (NFC)</button>
+        <button id="yeniOgrenciBtn" class="btn-secondary">+ Öğrenci</button>
+      </div>
+
+      <div id="nfcUyari" class="warning-banner hidden"></div>
+
+      <div class="count-header">
+        <h2>Yoklama Listesi</h2>
+        <span id="yoklamaSayac" class="count-badge">0 / 0</span>
+      </div>
+
+      <ul id="yoklamaListesi" class="liste">
+        <li class="empty">Ders ve hafta seçin.</li>
+      </ul>
+    </section>
+
+    <!-- RAPOR -->
+    <section id="panel-rapor" class="tab-panel">
+      <div class="form-row">
+        <label for="raporDersSelect">Ders:</label>
+        <select id="raporDersSelect"></select>
+      </div>
+      <div class="table-wrapper"><table id="raporTablo"></table></div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="panel-ayarlar" class="tab-panel">
+      <h2>Ders Yönetimi</h2>
+      <ul id="dersListesi" class="liste"></ul>
+      <div class="form-row">
+        <input id="yeniDersAd" placeholder="Yeni ders adı" />
+        <button id="yeniDersEkleBtn" class="btn-primary">Ekle</button>
+      </div>
+      <hr />
+      <h2>Veri Yönetimi</h2>
+      <div class="form-row">
+        <button id="disaAktarBtn">JSON Yedek Al</button>
+        <button id="sifirlaBtn" class="btn-danger">Tüm Verileri Sıfırla</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- KİMLİK TANITMA / YENİ ÖĞRENCİ MODAL -->
+  <div id="kimlikModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="kimlikBaslik">Kimlik Tanıtma</h2>
+      <p class="hint" id="kimlikHint">Okutulan kart sisteme kayıtlı değil. Bilgileri girin.</p>
+      <label>Kart UID: <input id="ocrUid" placeholder="(opsiyonel)" /></label>
+      <label>Okul No: <input id="ocrOkulNo" inputmode="numeric" /></label>
+      <label>Ad Soyad: <input id="ocrAdSoyad" /></label>
+      <div class="modal-actions">
+        <button id="ocrTaraBtn" class="btn-secondary">Kimlik Kartını Tara (OCR)</button>
+        <button id="ocrKaydetBtn" class="btn-primary">Kaydet</button>
+        <button id="ocrIptalBtn" class="btn-secondary">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <video id="ocrVideo" autoplay playsinline muted style="display:none;"></video>
+  <canvas id="ocrCanvas" style="display:none;"></canvas>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
